@@ -120,8 +120,9 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "@codemirror/view": "^6.38.8",
-    "@codemirror/state": "^6.5.2"
+    "@codemirror/language": "6.12.3",
+    "@codemirror/view": "6.40.0",
+    "@codemirror/state": "6.6.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.9",

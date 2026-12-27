@@ -1,9 +1,12 @@
-import { SQLite } from "@codemirror/lang-sql";
+import { SQLite, sql } from "@codemirror/lang-sql";
 import { EditorState } from "@codemirror/state";
 import { splitSqlQuery } from "./statement-highlight";
 
 function sqlite(code: string) {
-  const state = EditorState.create({ doc: code, extensions: [SQLite] });
+  const state = EditorState.create({
+    doc: code,
+    extensions: [sql({ dialect: SQLite })],
+  });
   return splitSqlQuery(state).map((p) => p.text);
 }
 
