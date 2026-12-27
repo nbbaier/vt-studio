@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
 const fs = require("node:fs");
 const path = require("node:path");
-const showdown = require("showdown");
+const { marked } = require("marked");
 
 function build_dialect(dialectName) {
   const dialectFolder = path.join(__dirname, "src", "drivers", dialectName);
@@ -10,7 +10,6 @@ function build_dialect(dialectName) {
 
   const functions = {};
 
-  const mdConverter = new showdown.Converter({ tables: true });
   for (const functionFile of functionFiles) {
     const mdContent = fs
       .readFileSync(path.join(functionFolder, functionFile))
@@ -20,7 +19,9 @@ function build_dialect(dialectName) {
 
     functions[path.parse(functionFile).name] = {
       syntax: mdContentLines[0],
-      description: mdConverter.makeHtml(mdContentLines.slice(2).join("\n")),
+      description: marked.parse(mdContentLines.slice(2).join("\n"), {
+        gfm: true,
+      }),
     };
   }
 
